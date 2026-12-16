@@ -40,6 +40,7 @@ report/IS794-final-report.pdf        19-page final report
 report/IS794-final-presentation.pptx final presentation deck
 notebook/id-card-classification.ipynb full notebook with saved outputs
 figures/eda-01…eda-07 (7 PNGs)        EDA visualisations
+figures/deployment-demo.jpg          Gradio deployment demo screenshot
 data/README.md, data/dataset-link.txt dataset notes and Google Drive link
 ```
 
@@ -51,6 +52,12 @@ Saved notebook outputs are included; trained weights are not committed, so rerun
 2. Add `ROBOFLOW_API_KEY` to Colab Secrets; the notebook reads it with `userdata.get("ROBOFLOW_API_KEY")`. No key is stored in the repository.
 3. Run all cells. The notebook installs `roboflow`, downloads version 1 of the Roboflow project `id-card-classification-v2`, and writes figures, tables, and models to `/content/hasil`.
 4. Run the final section to launch the demo; it installs `ultralytics` and `gradio`.
+
+## Deployment demo
+
+![Gradio demo: two people with chest-area boxes and Grad-CAM heatmaps; Person #1 ID Card 100%, Person #3 Non ID Card 97%](figures/deployment-demo.jpg)
+
+The Gradio interface (*Klasifikasi Penggunaan ID Card - DOA IBU*) takes a photo, boxes each person's chest area with YOLOv8n-pose, classifies the crop, and shows a per-person Grad-CAM map. The legend marks green for wearing an ID card, red for not wearing one, orange for low-confidence predictions, and grey for an unclear chest area. In this screenshot, Person #1 is classified `ID Card` with 100% and Person #3 `Non ID Card` with 97%; the Grad-CAM hotspot sits on the card for the first person.
 
 ## Team and course context
 
