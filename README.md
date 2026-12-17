@@ -22,16 +22,20 @@ Images are resized to 320×320 with seed 42. Three architectures are compared: a
 
 ## Key results
 
-Accuracy, 0–1 scale, unless noted.
+Test-set results for all six experiments (109 photos; values on a 0–1 scale). The best model was chosen by validation macro F1, not by test performance.
 
-| Model (experiment) | Validation | Test |
-|---|---|---|
-| Baseline CNN (C) | — | 0.719 (macro F1) |
-| MobileNetV2 (D) | 0.935 | 0.936 |
-| EfficientNetB0 (E) | 0.935 | 0.917 |
-| MobileNetV2, grayscale (F) | 0.925 | 0.936 |
+| Code | Experiment | Accuracy | Macro F1 | Campus macro F1 | Web macro F1 | Non-ID recall | AUC |
+|---|---|---|---|---|---|---|---|
+| A | EfficientNetB0, campus only | 0.807 | 0.802 | 1.000 | 0.703 | 0.636 | 0.911 |
+| B | EfficientNetB0, campus only + class weight | 0.853 | 0.852 | 1.000 | 0.774 | 0.745 | 0.895 |
+| C | Baseline CNN, all data | 0.725 | 0.719 | 0.562 | 0.714 | 0.582 | 0.831 |
+| D | MobileNetV2, all data | 0.936 | 0.936 | 1.000 | 0.900 | 0.873 | 0.985 |
+| E | EfficientNetB0, all data | 0.917 | 0.917 | 1.000 | 0.871 | 0.873 | 0.986 |
+| F | MobileNetV2, all data, grayscale | 0.936 | 0.936 | 1.000 | 0.899 | 0.909 | 0.975 |
 
-MobileNetV2 (D) is best: 93.6% test accuracy (95% CI 89.0–98.2%), 0.985 ROC-AUC, 1.000 campus test, 0.900 web test, ID Card recall 1.000, Non ID Card recall 0.873, ID Card precision 0.885. Campus-only models reached only 0.70–0.77 on the web test; adding web photos raised it to 0.90. Grad-CAM confirms focus on the card area, not background. All 14 errors (7 test, 7 validation) are web photos: card-like objects, small or distant cards, and background shortcuts.
+MobileNetV2 (D) is the selected model: it ties EfficientNetB0 (E) on validation macro F1 (0.935) and is the lighter of the two. Its test accuracy is 0.936 (95% bootstrap CI 89.0–98.2%), with 0.936 macro F1, 0.985 AUC, 1.000 campus macro F1, and 0.900 web macro F1; ID Card recall is 1.000, Non-ID recall 0.873, and ID Card precision 0.885.
+
+Campus-only training (A, B) scores 1.000 on campus test photos but falls to 0.703 and 0.774 on web photos. Adding web photos raises web macro F1 to 0.900 (D), and class weights raise Non-ID recall from 0.636 (A) to 0.745 (B). The baseline CNN (C) trails at 0.725 accuracy and 0.562 campus macro F1, while grayscale (F) matches D on test (0.936) but is lower on validation (0.925 vs 0.935). Grad-CAM confirms focus on the card area, not background; all 14 errors (7 test, 7 validation) are web photos caused by card-like objects, small or distant cards, and background shortcuts.
 
 ## Repository contents
 
